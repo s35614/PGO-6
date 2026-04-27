@@ -1,5 +1,4 @@
 public abstract class MembershipPlan implements Billable {
-
     private String planCode;
     private String clientName;
     private int months;
@@ -7,7 +6,6 @@ public abstract class MembershipPlan implements Billable {
     private boolean autoRenew;
 
     public MembershipPlan(String planCode, String clientName, int months, double baseMonthlyFee, boolean autoRenew) {
-
         this.planCode = planCode;
         this.clientName = clientName;
         this.months = months;
@@ -15,25 +13,11 @@ public abstract class MembershipPlan implements Billable {
         this.autoRenew = autoRenew;
     }
 
-    public String getPlanCode() {
-        return planCode;
-    }
-
-    public String getClientName() {
-        return clientName;
-    }
-
-    public int getMonths() {
-        return months;
-    }
-
-    public double getBaseMonthlyFee() {
-        return baseMonthlyFee;
-    }
-
-    public boolean isAutoRenew() {
-        return autoRenew;
-    }
+    public String getPlanCode() { return planCode; }
+    public String getClientName() { return clientName; }
+    public int getMonths() { return months; }
+    public double getBaseMonthlyFee() { return baseMonthlyFee; }
+    public boolean isAutoRenew() { return autoRenew; }
     public abstract String getPlanType();
 
     @Override
@@ -41,30 +25,20 @@ public abstract class MembershipPlan implements Billable {
 
     @Override
     public double calculateMonthlyGrossPrice() {
-        return calculateMonthlyNetPrice() * 1.23;
+        return calculateMonthlyNetPrice() * 1.08; // Налог 8%
     }
-
     public double calculateTotalNetPrice() {
         return calculateMonthlyNetPrice() * months;
     }
-
     public final void printSummary() {
-        System.out.println("Plan: " + getPlanType());
-        System.out.println("Code: " + planCode);
+        System.out.println("Plan: " + getPlanType() + " [" + planCode + "]");
         System.out.println("Client: " + clientName);
-        System.out.println("Monthly net: " + calculateMonthlyNetPrice());
-        System.out.println("Monthly gross: " + calculateMonthlyGrossPrice());
-        System.out.println("Total net: " + calculateTotalNetPrice());
+        System.out.println("Monthly Net: " + calculateMonthlyNetPrice());
+        System.out.println("Monthly Gross: " + calculateMonthlyGrossPrice());
+        System.out.println("Total Net: " + calculateTotalNetPrice());
     }
-
     @Override
     public String toString() {
-        return "MembershipPlan{" +
-                "planCode='" + planCode + '\'' +
-                ", clientName='" + clientName + '\'' +
-                ", months=" + months +
-                ", baseMonthlyFee=" + baseMonthlyFee +
-                ", autoRenew=" + autoRenew +
-                '}';
+        return "Code: " + planCode + ", Client: " + clientName + ", Months: " + months;
     }
 }
